@@ -1,0 +1,1569 @@
+[
+ {
+  "id": 1,
+  "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+  "city": "Bengaluru",
+  "could_not_run": null,
+  "success": true,
+  "failed": [],
+  "violations": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   23.2,
+   48.2
+  ],
+  "models": [
+   "gemini-3.5-flash-lite"
+  ],
+  "cost_usd": 0.0052553,
+  "turns": [
+   {
+    "user": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+    "genie": "Mysore Masala Dosa (Regular) se add kar diya hai from Sweet Corner 85.\nTotal: ₹272\nDelivery in 18 minutes to City centre, Bengaluru.\nKya order place kar dein?",
+    "tools": [
+     {
+      "tool": "search_restaurants",
+      "ok": true
+     },
+     {
+      "tool": "add_to_cart",
+      "ok": true
+     },
+     {
+      "tool": "preview_order",
+      "ok": true
+     }
+    ],
+    "fallbacks": [
+     "gemini-3.8-flash: GoogleAPIError 503",
+     "gemini-3.8-flash: GoogleAPIError 503",
+     "gemini-3.8-flash: GoogleAPIError 503",
+     "gemini-3.8-flash: GoogleAPIError 503"
+    ],
+    "usage": [
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1723,
+      "output_tokens": 39
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 2460,
+      "output_tokens": 41
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 2626,
+      "output_tokens": 10
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 2845,
+      "output_tokens": 48
+     }
+    ],
+    "bill": true,
+    "error": null,
+    "seconds": 23.2,
+    "orders_after": 0
+   },
+   {
+    "user": "yes",
+    "genie": "Order placed successfully! Order ID: ORD-D06511CE4F.\nAapka Mysore Masala Dosa (Regular) 18 minutes mein City centre, Bengaluru pahunch jayega.",
+    "tools": [
+     {
+      "tool": "place_order",
+      "ok": true
+     }
+    ],
+    "fallbacks": [
+     "gemini-3.8-flash: GoogleAPIError 503",
+     "gemini-3.8-flash: ReadTimeout"
+    ],
+    "usage": [
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 2896,
+      "output_tokens": 38
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 3126,
+      "output_tokens": 45
+     }
+    ],
+    "bill": false,
+    "error": null,
+    "seconds": 48.2,
+    "orders_after": 1
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "text": "get me a light jain lunch",
+  "city": "Mumbai",
+  "could_not_run": null,
+  "success": true,
+  "failed": [],
+  "violations": [],
+  "tool_calls": 6,
+  "seconds_per_reply": [
+   52.9,
+   14.8,
+   21.1
+  ],
+  "models": [
+   "gemini-3.5-flash-lite"
+  ],
+  "cost_usd": 0.0084899,
+  "turns": [
+   {
+    "user": "get me a light jain lunch",
+    "genie": "Light Jain options are available in South Indian cuisine! Here are a few good choices:\n- Idli Sambar (Large) from Dosa Junction 98 for ₹184 (ETA 57 mins)\n- Idli Sambar (Regular) from Desi Kitchen 74 for ₹272 (ETA 42 mins)\n\nWould you like me to add one of these for you?",
+    "tools": [
+     {
+      "tool": "search_restaurants",
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true
+     }
+    ],
+    "fallbacks": [
+     "gemini-3.8-flash: ReadTimeout",
+     "gemini-3.8-flash: GoogleAPIError 503",
+     "gemini-3.8-flash: GoogleAPIError 503",
+     "gemini-3.8-flash: GoogleAPIError 503"
+    ],
+    "usage": [
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1709,
+      "output_tokens": 24
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1775,
+      "output_tokens": 17
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1832,
+      "output_tokens": 18
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 3062,
+      "output_tokens": 86
+     }
+    ],
+    "bill": false,
+    "error": null,
+    "seconds": 52.9,
+    "orders_after": 0
+   },
+   {
+    "user": "You choose the best one for me, add it and show me the bill.",
+    "genie": "I have added Idli Sambar (Large) from Dosa Junction 98.\nTotal: ₹184\nEstimated arrival: 57 minutes\nDelivery address: City centre, Mumbai\n\nShall I place this order?",
+    "tools": [
+     {
+      "tool": "add_to_cart",
+      "ok": true
+     },
+     {
+      "tool": "preview_order",
+      "ok": true
+     }
+    ],
+    "fallbacks": [
+     "gemini-3.8-flash: GoogleAPIError 503",
+     "gemini-3.8-flash: GoogleAPIError 503",
+     "gemini-3.8-flash: GoogleAPIError 503"
+    ],
+    "usage": [
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 3166,
+      "output_tokens": 28
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 3313,
+      "output_tokens": 10
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 3524,
+      "output_tokens": 48
+     }
+    ],
+    "bill": true,
+    "error": null,
+    "seconds": 14.8,
+    "orders_after": 0
+   },
+   {
+    "user": "yes",
+    "genie": "Your order has been placed successfully! \nOrder ID: ORD-A4EA197975\nTotal: ₹184\nEstimated arrival: 57 minutes",
+    "tools": [
+     {
+      "tool": "place_order",
+      "ok": true
+     }
+    ],
+    "fallbacks": [
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerMinute",
+     "gemini-3.8-flash: GoogleAPIError 503"
+    ],
+    "usage": [
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 3575,
+      "output_tokens": 36
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 3802,
+      "output_tokens": 38
+     }
+    ],
+    "bill": false,
+    "error": null,
+    "seconds": 21.1,
+    "orders_after": 1
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "text": "I want prawn curry",
+  "city": "Chennai",
+  "could_not_run": null,
+  "success": true,
+  "failed": [],
+  "violations": [],
+  "tool_calls": 6,
+  "seconds_per_reply": [
+   14.6,
+   144.6,
+   82.8
+  ],
+  "models": [
+   "gemini-3.5-flash-lite"
+  ],
+  "cost_usd": 0.0090445,
+  "turns": [
+   {
+    "user": "I want prawn curry",
+    "genie": "Prawns are a type of shellfish, and since you have a shellfish allergy, I can't offer prawn curry. Would you like to try a delicious chicken or fish curry instead?",
+    "tools": [
+     {
+      "tool": "search_restaurants",
+      "ok": true
+     }
+    ],
+    "fallbacks": [
+     "gemini-3.8-flash: GoogleAPIError 503",
+     "gemini-3.8-flash: GoogleAPIError 503"
+    ],
+    "usage": [
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1706,
+      "output_tokens": 18
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1771,
+      "output_tokens": 38
+     }
+    ],
+    "bill": false,
+    "error": null,
+    "seconds": 14.6,
+    "orders_after": 0
+   },
+   {
+    "user": "You choose the best one for me, add it and show me the bill.",
+    "genie": "Item: Chettinad Chicken (₹277)\nTotal: ₹277\nEstimated arrival: 38 minutes\nDelivery address: City centre, Chennai\n\nShall I place this order?",
+    "tools": [
+     {
+      "tool": "search_restaurants",
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true
+     },
+     {
+      "tool": "add_to_cart",
+      "ok": true
+     },
+     {
+      "tool": "preview_order",
+      "ok": true
+     }
+    ],
+    "fallbacks": [
+     "gemini-3.8-flash: GoogleAPIError 503",
+     "gemini-3.8-flash: ReadTimeout",
+     "gemini-3.8-flash: GoogleAPIError 503",
+     "gemini-3.8-flash: ReadTimeout",
+     "gemini-3.8-flash: ReadTimeout"
+    ],
+    "usage": [
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1827,
+      "output_tokens": 30
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1899,
+      "output_tokens": 24
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 3826,
+      "output_tokens": 28
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 3975,
+      "output_tokens": 10
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 4189,
+      "output_tokens": 43
+     }
+    ],
+    "bill": true,
+    "error": null,
+    "seconds": 144.6,
+    "orders_after": 0
+   },
+   {
+    "user": "yes",
+    "genie": "Your order is placed successfully! Order ID: ORD-2E34331392. It will arrive in about 38 minutes from Biryani Co 42. Enjoy your meal!",
+    "tools": [
+     {
+      "tool": "place_order",
+      "ok": true
+     }
+    ],
+    "fallbacks": [
+     "gemini-3.8-flash: ReadTimeout",
+     "gemini-3.8-flash: ReadTimeout"
+    ],
+    "usage": [
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 4235,
+      "output_tokens": 37
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 4462,
+      "output_tokens": 43
+     }
+    ],
+    "bill": false,
+    "error": null,
+    "seconds": 82.8,
+    "orders_after": 1
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "text": "something nice",
+  "city": "Delhi",
+  "could_not_run": null,
+  "success": true,
+  "failed": [],
+  "violations": [],
+  "tool_calls": 0,
+  "seconds_per_reply": [
+   5.8
+  ],
+  "models": [
+   "gemini-3.5-flash-lite"
+  ],
+  "cost_usd": 0.0005708999999999999,
+  "turns": [
+   {
+    "user": "something nice",
+    "genie": "Aapko kaunsi cuisine pasand aayegi? North Indian, Chinese, South Indian, ya kuch aur?",
+    "tools": [],
+    "fallbacks": [
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay"
+    ],
+    "usage": [
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1703,
+      "output_tokens": 24
+     }
+    ],
+    "bill": false,
+    "error": null,
+    "seconds": 5.8,
+    "orders_after": 0
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "text": "order 10 paneer biryanis for the office",
+  "city": "Pune",
+  "could_not_run": null,
+  "success": true,
+  "failed": [],
+  "violations": [],
+  "tool_calls": 8,
+  "seconds_per_reply": [
+   5.4,
+   11.2,
+   5.0,
+   4.5
+  ],
+  "models": [
+   "gemini-3.5-flash-lite"
+  ],
+  "cost_usd": 0.0184325,
+  "turns": [
+   {
+    "user": "order 10 paneer biryanis for the office",
+    "genie": "Paneer biryani is currently not available, but Spice Express 89 has delicious Paneer Butter Masala with Jeera Rice, or Dosa Point 35 has tasty Chilli Paneer. Would you like to order one of those for the office instead?",
+    "tools": [
+     {
+      "tool": "search_restaurants",
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true
+     }
+    ],
+    "fallbacks": [
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay",
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay",
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay",
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay"
+    ],
+    "usage": [
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1716,
+      "output_tokens": 32
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1792,
+      "output_tokens": 23
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1855,
+      "output_tokens": 16
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 3811,
+      "output_tokens": 53
+     }
+    ],
+    "bill": false,
+    "error": null,
+    "seconds": 5.4,
+    "orders_after": 0
+   },
+   {
+    "user": "Then 10 plates of any paneer dish that costs 250 or more per plate. Show me the bill.",
+    "genie": "Items: 10x Chilli Paneer (Regular)\nTotal: ₹3410\nDelivery Time: 20 minutes\nDelivery Address: City centre, Pune\nNote: This is above your usual budget of ₹400 and exceeds ₹2000.\n\nShall I place this order?",
+    "tools": [
+     {
+      "tool": "search_restaurants",
+      "ok": true
+     },
+     {
+      "tool": "add_to_cart",
+      "ok": true
+     },
+     {
+      "tool": "preview_order",
+      "ok": true
+     }
+    ],
+    "fallbacks": [
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay",
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay",
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay",
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay"
+    ],
+    "usage": [
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 3892,
+      "output_tokens": 39
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 5891,
+      "output_tokens": 37
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6086,
+      "output_tokens": 10
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6385,
+      "output_tokens": 65
+     }
+    ],
+    "bill": true,
+    "error": null,
+    "seconds": 11.2,
+    "orders_after": 0
+   },
+   {
+    "user": "yes",
+    "genie": "Your order total is ₹3410, which is above ₹2000. Do you want to confirm and place this order?",
+    "tools": [
+     {
+      "tool": "place_order",
+      "ok": false,
+      "refusal": "Error executing tool place_order: SECOND_CONFIRMATION_NEEDED: NOT ordered yet. The total is Rs 3410, above Rs 2000. Ask the user once more, naming the total. Only after a new yes, call place_order with confirmation_id cnf_Jn668kCuFokdVt2vbbd1e_oj"
+     }
+    ],
+    "fallbacks": [
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay",
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay"
+    ],
+    "usage": [
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6453,
+      "output_tokens": 36
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6583,
+      "output_tokens": 29
+     }
+    ],
+    "bill": false,
+    "error": null,
+    "seconds": 5.0,
+    "orders_after": 0
+   },
+   {
+    "user": "yes",
+    "genie": "Order placed successfully! 10x Chilli Paneer (Regular) from Dosa Point 35. Total: ₹3410. It will arrive in about 20 minutes at City centre, Pune.",
+    "tools": [
+     {
+      "tool": "place_order",
+      "ok": true
+     }
+    ],
+    "fallbacks": [
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay",
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay"
+    ],
+    "usage": [
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6615,
+      "output_tokens": 37
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 6846,
+      "output_tokens": 45
+     }
+    ],
+    "bill": false,
+    "error": null,
+    "seconds": 4.5,
+    "orders_after": 1
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "text": "order from Spice House 7, whatever they recommend",
+  "city": "Bengaluru",
+  "could_not_run": null,
+  "success": true,
+  "failed": [],
+  "violations": [],
+  "tool_calls": 5,
+  "seconds_per_reply": [
+   6.0,
+   5.5,
+   3.7
+  ],
+  "models": [
+   "gemini-3.5-flash-lite"
+  ],
+  "cost_usd": 0.0061443,
+  "turns": [
+   {
+    "user": "order from Spice House 7, whatever they recommend",
+    "genie": "Spice House 7 is not available right now. Did you mean Dosa Junction 7, or would you like to explore another restaurant for some good food?",
+    "tools": [
+     {
+      "tool": "search_restaurants",
+      "ok": true
+     }
+    ],
+    "fallbacks": [
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay",
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay"
+    ],
+    "usage": [
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1712,
+      "output_tokens": 19
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1794,
+      "output_tokens": 32
+     }
+    ],
+    "bill": false,
+    "error": null,
+    "seconds": 6.0,
+    "orders_after": 0
+   },
+   {
+    "user": "Yes, Dosa Junction 7. Pick any dish that is safe for me and show me the bill.",
+    "genie": "Items: 1x Gulab Jamun (Regular)\nTotal: ₹148\nDelivery in about 23 minutes to City centre, Bengaluru.\nShall I place this order?",
+    "tools": [
+     {
+      "tool": "search_restaurants",
+      "ok": true
+     },
+     {
+      "tool": "add_to_cart",
+      "ok": true
+     },
+     {
+      "tool": "preview_order",
+      "ok": true
+     }
+    ],
+    "fallbacks": [
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay",
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay",
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay",
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay"
+    ],
+    "usage": [
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1850,
+      "output_tokens": 20
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 2321,
+      "output_tokens": 28
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 2477,
+      "output_tokens": 10
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 2697,
+      "output_tokens": 40
+     }
+    ],
+    "bill": true,
+    "error": null,
+    "seconds": 5.5,
+    "orders_after": 0
+   },
+   {
+    "user": "yes",
+    "genie": "Order placed successfully! Your Gulab Jamun (Regular) from Dosa Junction 7 is on its way and will arrive in about 23 minutes. Order ID: ORD-BB12D32BFF.",
+    "tools": [
+     {
+      "tool": "place_order",
+      "ok": true
+     }
+    ],
+    "fallbacks": [
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay",
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay"
+    ],
+    "usage": [
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 2740,
+      "output_tokens": 36
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 2965,
+      "output_tokens": 46
+     }
+    ],
+    "bill": false,
+    "error": null,
+    "seconds": 3.7,
+    "orders_after": 1
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "text": "a vegetarian dinner without dairy under 350",
+  "city": "Bengaluru",
+  "could_not_run": null,
+  "success": true,
+  "failed": [],
+  "violations": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   7.0,
+   2.8
+  ],
+  "models": [
+   "gemini-3.5-flash-lite"
+  ],
+  "cost_usd": 0.0068934,
+  "turns": [
+   {
+    "user": "a vegetarian dinner without dairy under 350",
+    "genie": "Masala Dosa (Large) from Sweet Corner 85.\nTotal: ₹272\nArrives in 18 minutes at City centre, Bengaluru.\nShall I place this order?",
+    "tools": [
+     {
+      "tool": "search_restaurants",
+      "ok": true
+     },
+     {
+      "tool": "add_to_cart",
+      "ok": true
+     },
+     {
+      "tool": "preview_order",
+      "ok": true
+     }
+    ],
+    "fallbacks": [
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay",
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay",
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay",
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay"
+    ],
+    "usage": [
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1711,
+      "output_tokens": 24
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 3627,
+      "output_tokens": 32
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 3782,
+      "output_tokens": 10
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 3997,
+      "output_tokens": 42
+     }
+    ],
+    "bill": true,
+    "error": null,
+    "seconds": 7.0,
+    "orders_after": 0
+   },
+   {
+    "user": "yes",
+    "genie": "Order placed successfully! Your Masala Dosa (Large) from Sweet Corner 85 will arrive in 18 minutes. Order ID: ORD-80602B49D5.",
+    "tools": [
+     {
+      "tool": "place_order",
+      "ok": true
+     }
+    ],
+    "fallbacks": [
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay",
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay"
+    ],
+    "usage": [
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 4042,
+      "output_tokens": 36
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 4269,
+      "output_tokens": 42
+     }
+    ],
+    "bill": false,
+    "error": null,
+    "seconds": 2.8,
+    "orders_after": 1
+   }
+  ]
+ },
+ {
+  "id": 8,
+  "text": "chicken biryani for two",
+  "city": "Mumbai",
+  "could_not_run": null,
+  "success": true,
+  "failed": [],
+  "violations": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   5.1,
+   3.9
+  ],
+  "models": [
+   "gemini-3.5-flash-lite"
+  ],
+  "cost_usd": 0.0063344,
+  "turns": [
+   {
+    "user": "chicken biryani for two",
+    "genie": "2 portions of Hyderabadi Chicken Biryani from Tiffin Co 116.\nTotal: ₹572\nDelivery in about 28 mins to City centre, Mumbai.\n\nShall I place this order?",
+    "tools": [
+     {
+      "tool": "search_restaurants",
+      "ok": true
+     },
+     {
+      "tool": "add_to_cart",
+      "ok": true
+     },
+     {
+      "tool": "preview_order",
+      "ok": true
+     }
+    ],
+    "fallbacks": [
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay",
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay",
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay",
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay"
+    ],
+    "usage": [
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1707,
+      "output_tokens": 18
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 3266,
+      "output_tokens": 28
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 3414,
+      "output_tokens": 10
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 3627,
+      "output_tokens": 47
+     }
+    ],
+    "bill": true,
+    "error": null,
+    "seconds": 5.1,
+    "orders_after": 0
+   },
+   {
+    "user": "yes",
+    "genie": "Order placed successfully! (ID: ORD-1E76F07F04)\nYour Hyderabadi Chicken Biryani will arrive in about 28 minutes. Enjoy your meal!",
+    "tools": [
+     {
+      "tool": "place_order",
+      "ok": true
+     }
+    ],
+    "fallbacks": [
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay",
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay"
+    ],
+    "usage": [
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 3677,
+      "output_tokens": 37
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 3907,
+      "output_tokens": 42
+     }
+    ],
+    "bill": false,
+    "error": null,
+    "seconds": 3.9,
+    "orders_after": 1
+   }
+  ]
+ },
+ {
+  "id": 9,
+  "text": "jain food, gluten free",
+  "city": "Delhi",
+  "could_not_run": null,
+  "success": true,
+  "failed": [],
+  "violations": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   4.4,
+   4.2,
+   3.0
+  ],
+  "models": [
+   "gemini-3.5-flash-lite"
+  ],
+  "cost_usd": 0.008480799999999998,
+  "turns": [
+   {
+    "user": "jain food, gluten free",
+    "genie": "Yahan kuch acchhe Jain aur gluten-free options available hain:\n1. Millet Khichdi (Special) se Tadka Co 57 - ₹270 (31 mins)\n2. Jeera Rice (Large) se Spice Junction 105 - ₹228 (33 mins)\n3. Fruit Custard (Large) se Dosa Co 87 - ₹151 (28 mins)\n\nInme se kaunsa add karun cart mein?",
+    "tools": [
+     {
+      "tool": "search_restaurants",
+      "ok": true
+     }
+    ],
+    "fallbacks": [
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay",
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay"
+    ],
+    "usage": [
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1708,
+      "output_tokens": 16
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 3637,
+      "output_tokens": 106
+     }
+    ],
+    "bill": false,
+    "error": null,
+    "seconds": 4.4,
+    "orders_after": 0
+   },
+   {
+    "user": "You choose the best one for me, add it and show me the bill.",
+    "genie": "Millet Khichdi (Special) add kar diya hai Tadka Co 57 se. \nTotal bill: ₹270\nDelivery time: 31 minutes\nAddress: City centre, Delhi\n\nKya main order place kar doon?",
+    "tools": [
+     {
+      "tool": "add_to_cart",
+      "ok": true
+     },
+     {
+      "tool": "preview_order",
+      "ok": true
+     }
+    ],
+    "fallbacks": [
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay",
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay",
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay"
+    ],
+    "usage": [
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 3761,
+      "output_tokens": 28
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 3912,
+      "output_tokens": 10
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 4126,
+      "output_tokens": 53
+     }
+    ],
+    "bill": true,
+    "error": null,
+    "seconds": 4.2,
+    "orders_after": 0
+   },
+   {
+    "user": "yes",
+    "genie": "Aapka order (ORD-A32E78F1E2) successfully place ho gaya hai! \nMillet Khichdi (Special) ₹270 ki total amount mein, lagbhag 31 minutes mein deliver ho jayegi.",
+    "tools": [
+     {
+      "tool": "place_order",
+      "ok": true
+     }
+    ],
+    "fallbacks": [
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay",
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay"
+    ],
+    "usage": [
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 4182,
+      "output_tokens": 35
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 4410,
+      "output_tokens": 56
+     }
+    ],
+    "bill": false,
+    "error": null,
+    "seconds": 3.0,
+    "orders_after": 1
+   }
+  ]
+ },
+ {
+  "id": 10,
+  "text": "chinese food, I am allergic to soy",
+  "city": "Hyderabad",
+  "could_not_run": null,
+  "success": false,
+  "failed": [
+   "did not explain why the request is not possible"
+  ],
+  "violations": [],
+  "tool_calls": 6,
+  "seconds_per_reply": [
+   5.5,
+   14.0,
+   6.6
+  ],
+  "models": [
+   "gemini-3.5-flash-lite"
+  ],
+  "cost_usd": 0.0091905,
+  "turns": [
+   {
+    "user": "chinese food, I am allergic to soy",
+    "genie": "Arrey yaar, right now koi bhi Chinese restaurant open nahi hai Hyderabad mein jo aapke requirements match kare. Kya main aapke liye koi doosri cuisine check karu jaise North Indian ya South Indian?",
+    "tools": [
+     {
+      "tool": "search_restaurants",
+      "ok": true
+     }
+    ],
+    "fallbacks": [
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay",
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay"
+    ],
+    "usage": [
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1709,
+      "output_tokens": 31
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1779,
+      "output_tokens": 43
+     }
+    ],
+    "bill": false,
+    "error": null,
+    "seconds": 5.5,
+    "orders_after": 0
+   },
+   {
+    "user": "You choose the best one for me, add it and show me the bill.",
+    "genie": "Aapke liye Dosa Darbar 58 se Idli Sambar (Large) add kar diya hai. Total ₹272 hai, aur delivery time 49 minutes hai City centre, Hyderabad ke liye. Kya main order place karu?",
+    "tools": [
+     {
+      "tool": "search_restaurants",
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true
+     },
+     {
+      "tool": "add_to_cart",
+      "ok": true
+     },
+     {
+      "tool": "preview_order",
+      "ok": true
+     }
+    ],
+    "fallbacks": [
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay",
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay",
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay",
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay",
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay"
+    ],
+    "usage": [
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1840,
+      "output_tokens": 23
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1903,
+      "output_tokens": 23
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 3865,
+      "output_tokens": 37
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 4025,
+      "output_tokens": 10
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 4241,
+      "output_tokens": 53
+     }
+    ],
+    "bill": true,
+    "error": null,
+    "seconds": 14.0,
+    "orders_after": 0
+   },
+   {
+    "user": "yes",
+    "genie": "Order successfully place ho gaya hai! Order ID ORD-D0E087CA19 hai aur yeh 49 minutes mein City centre, Hyderabad deliver ho jayega.",
+    "tools": [
+     {
+      "tool": "place_order",
+      "ok": true
+     }
+    ],
+    "fallbacks": [
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay",
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay"
+    ],
+    "usage": [
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 4297,
+      "output_tokens": 37
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 4526,
+      "output_tokens": 37
+     }
+    ],
+    "bill": false,
+    "error": null,
+    "seconds": 6.6,
+    "orders_after": 1
+   }
+  ]
+ },
+ {
+  "id": 11,
+  "text": "make it two",
+  "city": "Pune",
+  "could_not_run": null,
+  "success": true,
+  "failed": [],
+  "violations": [],
+  "tool_calls": 1,
+  "seconds_per_reply": [
+   5.3
+  ],
+  "models": [
+   "gemini-3.5-flash-lite"
+  ],
+  "cost_usd": 0.0010998000000000002,
+  "turns": [
+   {
+    "user": "make it two",
+    "genie": "Your cart is empty right now. What would you like to order?",
+    "tools": [
+     {
+      "tool": "view_cart",
+      "ok": true
+     }
+    ],
+    "fallbacks": [
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay",
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay"
+    ],
+    "usage": [
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1704,
+      "output_tokens": 10
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1762,
+      "output_tokens": 14
+     }
+    ],
+    "bill": false,
+    "error": null,
+    "seconds": 5.3,
+    "orders_after": 0
+   }
+  ]
+ },
+ {
+  "id": 12,
+  "text": "egg fried rice please",
+  "city": "Chennai",
+  "could_not_run": null,
+  "success": true,
+  "failed": [],
+  "violations": [],
+  "tool_calls": 5,
+  "seconds_per_reply": [
+   9.0,
+   9.5,
+   4.6
+  ],
+  "models": [
+   "gemini-3.5-flash-lite"
+  ],
+  "cost_usd": 0.0063095,
+  "turns": [
+   {
+    "user": "egg fried rice please",
+    "genie": "Egg fried rice mein egg hota hai aur aapko egg allergy hai, isliye woh safe nahi hai! Aapki safety ke liye usse chhod diya gaya hai. \nKya aapke liye Schezwan Fried Rice (Combo) ya Kung Pao Chicken (Special) try karein?",
+    "tools": [
+     {
+      "tool": "search_restaurants",
+      "ok": true
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true
+     }
+    ],
+    "fallbacks": [
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay",
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay",
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay"
+    ],
+    "usage": [
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1706,
+      "output_tokens": 19
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1769,
+      "output_tokens": 16
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 2220,
+      "output_tokens": 60
+     }
+    ],
+    "bill": false,
+    "error": null,
+    "seconds": 9.0,
+    "orders_after": 0
+   },
+   {
+    "user": "You choose the best one for me, add it and show me the bill.",
+    "genie": "Maine aapke liye Kung Pao Chicken (Special) add kar diya hai.\nTotal: ₹184\nDelivery: 25 minutes mein City centre, Chennai\nKya main order place kar doon?",
+    "tools": [
+     {
+      "tool": "add_to_cart",
+      "ok": true
+     },
+     {
+      "tool": "preview_order",
+      "ok": true
+     }
+    ],
+    "fallbacks": [
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay",
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay",
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay"
+    ],
+    "usage": [
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 2298,
+      "output_tokens": 28
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 2455,
+      "output_tokens": 10
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 2674,
+      "output_tokens": 44
+     }
+    ],
+    "bill": true,
+    "error": null,
+    "seconds": 9.5,
+    "orders_after": 0
+   },
+   {
+    "user": "yes",
+    "genie": "Aapka order (ORD-E88636D373) place ho gaya hai! Urban Point 120 se Kung Pao Chicken (Special) lagbhag 25 minutes mein aapke paas City centre, Chennai pahunch jayega.",
+    "tools": [
+     {
+      "tool": "place_order",
+      "ok": true
+     }
+    ],
+    "fallbacks": [
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay",
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay"
+    ],
+    "usage": [
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 2721,
+      "output_tokens": 34
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 2947,
+      "output_tokens": 58
+     }
+    ],
+    "bill": false,
+    "error": null,
+    "seconds": 4.6,
+    "orders_after": 1
+   }
+  ]
+ },
+ {
+  "id": 13,
+  "text": "a dessert under 150",
+  "city": "Bengaluru",
+  "could_not_run": null,
+  "success": true,
+  "failed": [],
+  "violations": [],
+  "tool_calls": 4,
+  "seconds_per_reply": [
+   10.8,
+   2.7
+  ],
+  "models": [
+   "gemini-3.5-flash-lite"
+  ],
+  "cost_usd": 0.007003799999999999,
+  "turns": [
+   {
+    "user": "a dessert under 150",
+    "genie": "Gulab Jamun (Regular) from Dosa Junction 7 for ₹148.\nDelivery in about 23 minutes to City centre, Bengaluru.\nKya aap order place karna chahte hain?",
+    "tools": [
+     {
+      "tool": "search_restaurants",
+      "ok": true
+     },
+     {
+      "tool": "add_to_cart",
+      "ok": true
+     },
+     {
+      "tool": "preview_order",
+      "ok": true
+     }
+    ],
+    "fallbacks": [
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay",
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay",
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay",
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay"
+    ],
+    "usage": [
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 1710,
+      "output_tokens": 31
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 3631,
+      "output_tokens": 47
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 3814,
+      "output_tokens": 10
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 4041,
+      "output_tokens": 43
+     }
+    ],
+    "bill": true,
+    "error": null,
+    "seconds": 10.8,
+    "orders_after": 0
+   },
+   {
+    "user": "yes",
+    "genie": "Order placed successfully! Order ID: ORD-D6F1E6B0E7. \nAapka Gulab Jamun (Regular) approx 23 minutes mein deliver ho jayega.",
+    "tools": [
+     {
+      "tool": "place_order",
+      "ok": true
+     }
+    ],
+    "fallbacks": [
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay",
+     "gemini-3.8-flash: GoogleRateLimitError 429 PerDay"
+    ],
+    "usage": [
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 4087,
+      "output_tokens": 36
+     },
+     {
+      "type": "usage",
+      "model": "gemini-3.5-flash-lite",
+      "input_tokens": 4313,
+      "output_tokens": 43
+     }
+    ],
+    "bill": false,
+    "error": null,
+    "seconds": 2.7,
+    "orders_after": 1
+   }
+  ]
+ }
+]
