@@ -9,6 +9,36 @@ The AI understands and suggests. Code decides what is allowed: diet, allergens, 
 
 It runs on a free plan that sleeps when nobody uses it, so the first visit can take up to a minute.
 
+## Test logins
+
+Both work on the live app. The accounts are shared, so please do not put real details in them.
+
+| Email | Password | Profile |
+|---|---|---|
+| `veg.demo@example.com` | `twiggy-demo-2026` | Vegetarian, peanut allergy, Bengaluru, budget Rs 500 |
+| `nonveg.demo@example.com` | `twiggy-demo-2026` | Non-vegetarian, no allergies, Mumbai, budget Rs 800 |
+
+You can also sign up, or choose "Try it" for a new guest user.
+
+## Feature status
+
+| Feature | Status |
+|---|---|
+| M1 Sign up, log in, profile, data kept per user | Done |
+| M2 Search filters, menus, carts, orders, order simulator | Done |
+| M3 MCP server with typed tools and a token per user | Done, checked with MCP Inspector |
+| M4 Genie: multi-turn chat, one clarifying question, preview, then "yes" | Done |
+| M5 Guardrails in code | Done |
+| M6 Evals on all 40 sample requests | Done, 38 of 39 passed and 1 could not run |
+| G1 Streaming replies with a tool-call trace | Done |
+| G2 "My usual" from past orders | Basic: the most ordered dishes are given to Genie |
+| G3 Live order tracking in the chat | Done, over SSE |
+| Bonus: voice ordering | Done in the browser, best in Chrome |
+| Bonus: Hinglish | Done |
+| Bonus: group orders, weather or time suggestions | Not built |
+
+Known limits: there is no request limit per user yet, and Genie's chat stops when every model has used up its free daily quota. The MCP server does not use a model, so it keeps working.
+
 ## Run it
 
 Needs Python 3.10 or newer, and Node 20 or newer for the web page.
@@ -24,6 +54,8 @@ uvicorn app.main:app --port 8000
 Open http://localhost:8000 and choose "Try it".
 
 The first start creates a local SQLite database and loads the dataset. Set `DATABASE_URL` to use Postgres. API docs: http://localhost:8000/docs
+
+Settings are listed in [.env.example](.env.example). Only the chat needs a model key.
 
 ## Get a test token
 
@@ -87,3 +119,17 @@ All 40 requests, 27 December 2026, Gemini 3.5 Flash-Lite on a free key:
 - `is_open` decides whether a restaurant takes orders. `open_hours` is shown for information.
 - One order comes from one restaurant, in the user's own city.
 - Above Rs 2,000 the user confirms twice. The profile budget gives a warning. A limit set for one order ("under 300") blocks the cart until the user agrees to raise it.
+
+## AI usage log
+
+This project was built with a lot of help from AI.
+
+| Where | Tool | What it did |
+|---|---|---|
+| Planning | Claude (Claude Code) | Explained the brief, looked for traps in the dataset, proposed the design |
+| Code | Claude (Claude Code) | Wrote most of the backend, MCP server, agent and web page |
+| Tests and evals | Claude (Claude Code) | Wrote the tests and the eval script, and helped find and fix the failures described above |
+| Documents | Claude (Claude Code) | Drafted this README and ARCHITECTURE.md |
+| Inside the app | Gemini | Runs Genie's chat. It also produced the eval results above |
+
+Done by me: choosing the stack and the model provider, setting up the keys, database and hosting, running the evals, and trying the live app with a friend, which is how the "okay" bug was found.

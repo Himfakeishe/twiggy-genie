@@ -19,6 +19,32 @@ One idea shapes everything: **the AI understands and suggests, code decides what
 
 It is one Python service. Genie calls the MCP server over HTTP with the user's own token, so it has no private shortcut into the shop.
 
+## Data model
+
+```
+ users --< auth_tokens
+   |--< conversations
+   |--- carts --< cart_items >-- dishes >-- restaurants
+   |--< confirmations
+   |--< orders --< order_items
+            |----< order_events
+
+ --<  one to many      ---  one to one
+```
+
+| Table | What one row is |
+|---|---|
+| `users` | Email, password hash (argon2), city, address, diet, allergens, budget |
+| `auth_tokens` | One login or MCP token, stored only as a hash |
+| `restaurants`, `dishes` | The dataset: 120 restaurants, 3,000 dishes |
+| `carts`, `cart_items` | A user's one cart, its price limit, and its dishes |
+| `confirmations` | Proof that this exact cart was previewed: fingerprint, total, expiry, used or not |
+| `orders`, `order_items` | An order, with dish names and prices copied so that old orders never change |
+| `order_events` | One status change with its time |
+| `conversations` | One chat with Genie |
+
+`orders.confirmation_id` is unique, so the database itself refuses a second order for the same confirmation.
+
 ## One order
 
 1. **Search.** Unsafe dishes are removed before the model sees anything. `notes` say why something is missing.
@@ -48,7 +74,7 @@ An MCP server sees tool calls, not the conversation. In another assistant, it ca
 
 The rule is in the system prompt in `app/genie.py`. Anything searchable (a dish, cuisine, price, taste or diet) means act. Nothing to search for, or "make it two" with an empty cart, means one question. Ordering always waits for a yes, and that part is code.
 
-## Choices and their cost
+## Trade-offs
 
 - **Fallback between models.** If one fails or hits its limit, the next in `GENIE_MODELS` continues the same chat. Hidden reasoning data is dropped for the new model. A model that failed is tried last for 1 minute, or 15 after a daily limit.
 - **Stateless MCP over Streamable HTTP.** Restarts and several workers are fine. The server cannot push messages to MCP clients, so they call `track_order`.
