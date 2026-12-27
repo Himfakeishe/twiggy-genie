@@ -179,6 +179,13 @@ def test_all_models_down(genie):
     assert "busy" in of(events, "error")[0]["message"]
 
 
+def test_chat_goes_on_after_its_first_message_failed(genie):
+    chat = genie(RuntimeError("down"))
+    chat.send("hi")
+    chat.models([ScriptedModel(say("Back now"))])
+    assert of(chat.send("hi again"), "text")[0]["text"] == "Back now"
+
+
 def test_model_that_never_stops(genie):
     events = genie(*[use("view_cart") for _ in range(20)]).send("hi")
     assert len(of(events, "tool_end")) == 10 and "too many steps" in of(events, "text")[-1]["text"]

@@ -189,9 +189,10 @@ async def chat(user_id: int, token: str, mcp_url: str, text: str, conversation_i
     finally:
         # Also runs when the user closes the page halfway; "shield" lets the save finish even then.
         # In a thread, because a database wait here would freeze the whole server.
-        if _is_complete(messages):
-            with anyio.CancelScope(shield=True):
-                await anyio.to_thread.run_sync(_save, user_id, conversation_id, messages)
+        # A failed first message still saves an empty chat, because the page already has its id and will send it again.
+        with anyio.CancelScope(shield=True):
+            await anyio.to_thread.run_sync(_save, user_id, conversation_id,
+                                           messages if _is_complete(messages) else history)
     yield {"type": "done"}
 
 
