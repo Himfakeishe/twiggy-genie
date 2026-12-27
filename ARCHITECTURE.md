@@ -50,7 +50,7 @@ The rule is in the system prompt in `app/genie.py`. Anything searchable (a dish,
 
 ## Choices and their cost
 
-- **Fallback between models.** If one fails or hits its limit, the next in `GENIE_MODELS` continues the same chat. Hidden reasoning data is dropped for the new model. A model that failed is skipped for 1 minute, or 15 after a daily limit.
+- **Fallback between models.** If one fails or hits its limit, the next in `GENIE_MODELS` continues the same chat. Hidden reasoning data is dropped for the new model. A model that failed is tried last for 1 minute, or 15 after a daily limit.
 - **Stateless MCP over Streamable HTTP.** Restarts and several workers are fine. The server cannot push messages to MCP clients, so they call `track_order`.
 - **Bearer tokens, stored as hashes.** Simple, and what the tests need. Clients that only support OAuth need a bridge such as `mcp-remote`.
 - **`/api/eval/token` is open** because the brief requires it. It creates only new, empty users.

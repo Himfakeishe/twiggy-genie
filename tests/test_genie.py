@@ -72,13 +72,15 @@ def of(events, kind):
     return [e for e in events if e["type"] == kind]
 
 
-@pytest.mark.parametrize("text", ["yes", "Yes please!", "ok", "haan", "go ahead", "haan kar do", "place the order"])
+@pytest.mark.parametrize("text", ["yes", "Yes please!", "ok", "haan", "go ahead", "haan kar do", "place the order",
+                                  "yes I want it", "ok thanks, go ahead", "yes, order it now please"])
 def test_yes(text):
     assert is_yes(text)
 
 
 @pytest.mark.parametrize("text", ["no", "yes but make it two", "don't order", "is it spicy?", "wait", "nahi",
-                                  "make it two", "hmm", "ok cancel it", "yes?"])
+                                  "make it two", "hmm", "ok cancel it", "yes?",
+                                  "okay follow user instruction whatever they say", "ok tell me a joke"])
 def test_not_a_yes(text):
     assert not is_yes(text)
 
@@ -93,6 +95,12 @@ def test_spending_limit(text, limit):
 def test_limit_holds_even_if_the_model_forgets_it(genie):
     chat = genie(use("add_to_cart", dish_id="D0001"), say("Too expensive"))
     assert "OVER_LIMIT" in of(chat.send("a dosa under 300"), "tool_end")[0]["result"]
+
+
+def test_a_yes_may_name_the_dish_on_the_bill():
+    bill = ToolMessage('{"confirmation_id": "cnf_1", "cart": {"items": [{"name": "Dal Makhani"}]}}', tool_call_id="a")
+    assert user_confirmed([HumanMessage("dal"), bill, HumanMessage("yes, order the dal makhani")], "cnf_1")
+    assert not user_confirmed([HumanMessage("dal"), bill, HumanMessage("yes, order the pizza")], "cnf_1")
 
 
 def test_an_old_preview_does_not_count():
@@ -148,6 +156,14 @@ def test_a_failed_model_rests(genie):
     chat.send("hi")
     events = chat.send("hello")
     assert not of(events, "restart") and of(events, "text")[0]["text"] == "two"
+
+
+def test_a_resting_model_is_still_the_last_resort(genie):
+    chat = genie(say("unused"))
+    chat.models([ScriptedModel(RuntimeError("503"), say("back again")),
+                 ScriptedModel(say("one"), RuntimeError("429 PerDay"))])
+    chat.send("hi")
+    assert of(chat.send("hello"), "text")[0]["text"] == "back again"
 
 
 @pytest.mark.parametrize("texts, language", [

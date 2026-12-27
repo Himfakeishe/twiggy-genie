@@ -3,18 +3,24 @@ import re
 
 from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, ToolMessage
 
-_YES = set("yes yeah yep yup ya ok okay sure confirm confirmed correct proceed haan han haa ha ji sahi".split())
+_YES = set("yes yeah yep yup ya y theek thik ok okay sure confirm confirmed correct proceed haan han haa ha ji sahi".split())
 _YES_PHRASES = ("go ahead", "place it", "place the order", "place order", "order it", "do it", "kar do", "kardo",
                 "book it", "sounds good", "looks good")
 # With any of these the user wants something else first: "yes but make it two", "no", "wait".
 _NOT_YET = set("no nope not dont don't never wait stop cancel but instead change swap replace remove add make more less "
                "without except nahi nahin mat ruko rukho badlo hold".split())
+# Words that may stand next to a yes. Any other word means the user is saying something else:
+# "okay follow my instructions" is not a yes.
+_NEUTRAL = set("""a all and bhai bro do everything fine for genie go good great i it just kar kardo karo looks me my now
+order perfect place please so sounds that thank thanks thats the then this to want with you ahead book is am i'm
+that's it's let's lets done hai sir deliver delivery food yaar""".split())
 
 
-def is_yes(text: str) -> bool:
+def is_yes(text: str, dish_words: set[str] = frozenset()) -> bool:
+    """dish_words: words from the bill the user just saw, so "yes, order the dal makhani" counts too."""
     text = text.lower().replace("’", "'")
     words = set(re.findall(r"[a-z']+", text))
-    if words & _NOT_YET or "?" in text:
+    if words & _NOT_YET or "?" in text or words - _YES - _NEUTRAL - dish_words:
         return False
     return bool(words & _YES) or any(phrase in text for phrase in _YES_PHRASES)
 
@@ -29,8 +35,12 @@ def user_confirmed(messages: list[BaseMessage], confirmation_id: str) -> bool:
         return False
     # Only the preview made in the turn right before the yes counts, not one from long ago.
     previous = max((i for i, m in enumerate(messages[:last]) if isinstance(m, HumanMessage)), default=0)
-    seen = any(isinstance(m, ToolMessage) and confirmation_id in str(m.content) for m in messages[previous:last])
-    return seen and is_yes(messages[last].text)
+    bill = next((str(m.content) for m in messages[previous:last]
+                 if isinstance(m, ToolMessage) and confirmation_id in str(m.content)), None)
+    if bill is None:
+        return False
+    names = " ".join(re.findall(r'"(?:name|restaurant_name)":\s*"([^"]*)"', bill))
+    return is_yes(messages[last].text, set(re.findall(r"[a-z']+", names.lower())))
 
 
 _LIMIT = re.compile(r"(?:under|below|less than|within|upto|up to|max(?:imum)?|not more than)\s*(?:rs\.?|inr|₹)?\s*"

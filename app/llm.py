@@ -58,9 +58,8 @@ def _reason(error: Exception) -> str:
 
 async def ask(messages: list[BaseMessage], tools: list[dict], on_event: Callable[[dict], None]) -> AIMessage:
     """Stream one answer. If a model fails (rate limit, outage), try the next one."""
-    models = load_models()
-    awake = [m for m in models if _resting.get(m.name, 0) < time.monotonic()]
-    for model in awake or models:
+    # Models that failed a moment ago go last, but still get a chance: a slow answer is better than none.
+    for model in sorted(load_models(), key=lambda m: _resting.get(m.name, 0) > time.monotonic()):
         whole: AIMessageChunk | None = None
         try:
             async for chunk in _stream(model, messages, tools):

@@ -26,7 +26,8 @@ SIMULATOR_SPEED = float(os.getenv("SIMULATOR_SPEED", "1"))
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
 ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY", "")
 GENIE_MODELS = (os.getenv("GENIE_MODELS")
-                or "google:gemini-3.5-flash-lite,google:gemini-3.8-flash,anthropic:claude-haiku-5-5").split(",")
+                or "google:gemini-3.5-flash-lite,google:gemini-3.8-flash,"
+                   "google:gemini-3.6-flash,google:gemini-3.1-flash-lite,anthropic:claude-haiku-5-5").split(",")
 MCP_URL = os.getenv("MCP_URL", "")   # empty = this same server
 MAX_STEPS = 10                       # model calls per user message
 MAX_USER_MESSAGES = 40               # per conversation
